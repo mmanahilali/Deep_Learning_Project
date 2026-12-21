@@ -1,0 +1,371 @@
+{
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46
+  ],
+  "note": "split seed and training seed both = seed; leakage columns excluded",
+  "models": {
+    "ann": {
+      "runs": [
+        {
+          "seed": 42,
+          "val_auc": 0.9025,
+          "test_auc": 0.8988,
+          "precision": 0.7372,
+          "recall": 0.8352,
+          "f1": 0.7831,
+          "epochs": 25,
+          "seconds": 2.8,
+          "params": 10881
+        },
+        {
+          "seed": 43,
+          "val_auc": 0.9142,
+          "test_auc": 0.9231,
+          "precision": 0.7723,
+          "recall": 0.8577,
+          "f1": 0.8128,
+          "epochs": 23,
+          "seconds": 2.6,
+          "params": 11009
+        },
+        {
+          "seed": 44,
+          "val_auc": 0.9169,
+          "test_auc": 0.9266,
+          "precision": 0.8011,
+          "recall": 0.7921,
+          "f1": 0.7966,
+          "epochs": 16,
+          "seconds": 2.0,
+          "params": 10689
+        },
+        {
+          "seed": 45,
+          "val_auc": 0.9166,
+          "test_auc": 0.9222,
+          "precision": 0.8201,
+          "recall": 0.794,
+          "f1": 0.8069,
+          "epochs": 26,
+          "seconds": 2.9,
+          "params": 10881
+        },
+        {
+          "seed": 46,
+          "val_auc": 0.9155,
+          "test_auc": 0.9247,
+          "precision": 0.7727,
+          "recall": 0.8596,
+          "f1": 0.8138,
+          "epochs": 27,
+          "seconds": 2.9,
+          "params": 10625
+        }
+      ],
+      "summary": {
+        "test_auc": {
+          "mean": 0.9191,
+          "std": 0.0115,
+          "min": 0.8988,
+          "max": 0.9266,
+          "ci95": [
+            0.9049,
+            0.9333
+          ]
+        },
+        "precision": {
+          "mean": 0.7807,
+          "std": 0.0316,
+          "min": 0.7372,
+          "max": 0.8201,
+          "ci95": [
+            0.7414,
+            0.8199
+          ]
+        },
+        "recall": {
+          "mean": 0.8277,
+          "std": 0.0331,
+          "min": 0.7921,
+          "max": 0.8596,
+          "ci95": [
+            0.7866,
+            0.8688
+          ]
+        },
+        "f1": {
+          "mean": 0.8026,
+          "std": 0.0129,
+          "min": 0.7831,
+          "max": 0.8138,
+          "ci95": [
+            0.7866,
+            0.8186
+          ]
+        },
+        "seconds": {
+          "mean": 2.64,
+          "std": 0.3782,
+          "min": 2.0,
+          "max": 2.9,
+          "ci95": [
+            2.1705,
+            3.1095
+          ]
+        }
+      }
+    },
+    "cnn": {
+      "runs": [
+        {
+          "seed": 42,
+          "val_auc": 0.8732,
+          "test_auc": 0.8788,
+          "precision": 0.6845,
+          "recall": 0.8614,
+          "f1": 0.7629,
+          "epochs": 8,
+          "seconds": 3.0,
+          "params": 65825
+        },
+        {
+          "seed": 43,
+          "val_auc": 0.874,
+          "test_auc": 0.8916,
+          "precision": 0.7559,
+          "recall": 0.7828,
+          "f1": 0.7691,
+          "epochs": 8,
+          "seconds": 2.9,
+          "params": 65057
+        },
+        {
+          "seed": 44,
+          "val_auc": 0.8901,
+          "test_auc": 0.8899,
+          "precision": 0.685,
+          "recall": 0.8633,
+          "f1": 0.7639,
+          "epochs": 8,
+          "seconds": 2.9,
+          "params": 65057
+        },
+        {
+          "seed": 45,
+          "val_auc": 0.8848,
+          "test_auc": 0.9,
+          "precision": 0.7417,
+          "recall": 0.839,
+          "f1": 0.7873,
+          "epochs": 8,
+          "seconds": 2.9,
+          "params": 64769
+        },
+        {
+          "seed": 46,
+          "val_auc": 0.8806,
+          "test_auc": 0.8988,
+          "precision": 0.7251,
+          "recall": 0.8446,
+          "f1": 0.7803,
+          "epochs": 8,
+          "seconds": 2.9,
+          "params": 64801
+        }
+      ],
+      "summary": {
+        "test_auc": {
+          "mean": 0.8918,
+          "std": 0.0085,
+          "min": 0.8788,
+          "max": 0.9,
+          "ci95": [
+            0.8813,
+            0.9024
+          ]
+        },
+        "precision": {
+          "mean": 0.7184,
+          "std": 0.0326,
+          "min": 0.6845,
+          "max": 0.7559,
+          "ci95": [
+            0.6779,
+            0.759
+          ]
+        },
+        "recall": {
+          "mean": 0.8382,
+          "std": 0.0327,
+          "min": 0.7828,
+          "max": 0.8633,
+          "ci95": [
+            0.7976,
+            0.8788
+          ]
+        },
+        "f1": {
+          "mean": 0.7727,
+          "std": 0.0107,
+          "min": 0.7629,
+          "max": 0.7873,
+          "ci95": [
+            0.7594,
+            0.786
+          ]
+        },
+        "seconds": {
+          "mean": 2.92,
+          "std": 0.0447,
+          "min": 2.9,
+          "max": 3.0,
+          "ci95": [
+            2.8645,
+            2.9755
+          ]
+        }
+      }
+    },
+    "bilstm": {
+      "runs": [
+        {
+          "seed": 42,
+          "val_auc": 0.8704,
+          "test_auc": 0.8754,
+          "precision": 0.7417,
+          "recall": 0.7903,
+          "f1": 0.7652,
+          "epochs": 9,
+          "seconds": 26.5,
+          "params": 76257
+        },
+        {
+          "seed": 43,
+          "val_auc": 0.8699,
+          "test_auc": 0.8858,
+          "precision": 0.6841,
+          "recall": 0.8596,
+          "f1": 0.7618,
+          "epochs": 9,
+          "seconds": 26.7,
+          "params": 75489
+        },
+        {
+          "seed": 44,
+          "val_auc": 0.8877,
+          "test_auc": 0.8929,
+          "precision": 0.694,
+          "recall": 0.824,
+          "f1": 0.7534,
+          "epochs": 9,
+          "seconds": 26.9,
+          "params": 75489
+        },
+        {
+          "seed": 45,
+          "val_auc": 0.879,
+          "test_auc": 0.8919,
+          "precision": 0.7218,
+          "recall": 0.8015,
+          "f1": 0.7595,
+          "epochs": 9,
+          "seconds": 26.8,
+          "params": 75201
+        },
+        {
+          "seed": 46,
+          "val_auc": 0.8789,
+          "test_auc": 0.8889,
+          "precision": 0.758,
+          "recall": 0.7978,
+          "f1": 0.7774,
+          "epochs": 9,
+          "seconds": 26.9,
+          "params": 75233
+        }
+      ],
+      "summary": {
+        "test_auc": {
+          "mean": 0.887,
+          "std": 0.007,
+          "min": 0.8754,
+          "max": 0.8929,
+          "ci95": [
+            0.8782,
+            0.8957
+          ]
+        },
+        "precision": {
+          "mean": 0.7199,
+          "std": 0.0312,
+          "min": 0.6841,
+          "max": 0.758,
+          "ci95": [
+            0.6812,
+            0.7586
+          ]
+        },
+        "recall": {
+          "mean": 0.8146,
+          "std": 0.0281,
+          "min": 0.7903,
+          "max": 0.8596,
+          "ci95": [
+            0.7798,
+            0.8495
+          ]
+        },
+        "f1": {
+          "mean": 0.7635,
+          "std": 0.0089,
+          "min": 0.7534,
+          "max": 0.7774,
+          "ci95": [
+            0.7524,
+            0.7745
+          ]
+        },
+        "seconds": {
+          "mean": 26.76,
+          "std": 0.1673,
+          "min": 26.5,
+          "max": 26.9,
+          "ci95": [
+            26.5522,
+            26.9678
+          ]
+        }
+      }
+    }
+  },
+  "paired_test_auc_diff": {
+    "ann_minus_cnn": {
+      "mean": 0.0273,
+      "std": 0.0068,
+      "min": 0.02,
+      "max": 0.0367,
+      "ci95": [
+        0.0188,
+        0.0358
+      ],
+      "ann_wins": 5,
+      "n": 5
+    },
+    "ann_minus_bilstm": {
+      "mean": 0.0321,
+      "std": 0.0055,
+      "min": 0.0234,
+      "max": 0.0373,
+      "ci95": [
+        0.0252,
+        0.039
+      ],
+      "ann_wins": 5,
+      "n": 5
+    }
+  }
+}
