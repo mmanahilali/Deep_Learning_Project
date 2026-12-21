@@ -1,0 +1,300 @@
+{
+  "n_rows": 6468,
+  "columns": {
+    "Lead Origin": {
+      "missing_rate": 0.0,
+      "kind": "categorical",
+      "shares": {
+        "Landing Page Submission": 0.5262832405689548,
+        "API": 0.3903834260977118,
+        "Lead Add Form": 0.07683982683982683,
+        "Lead Import": 0.0063388991960420535,
+        "Quick Add Form": 0.00015460729746444033
+      }
+    },
+    "Lead Source": {
+      "missing_rate": 0.003865182436611008,
+      "kind": "categorical",
+      "shares": {
+        "Google": 0.3128977184541363,
+        "Direct Traffic": 0.2748719540586683,
+        "Olark Chat": 0.191370479590253,
+        "Organic Search": 0.12602824771069376,
+        "Reference": 0.057116250194009004,
+        "Welingak Website": 0.01614154896787211,
+        "Referral Sites": 0.012571783330746546,
+        "Facebook": 0.006363495266180351,
+        "bing": 0.0007760360080707744,
+        "google": 0.0006208288064566196,
+        "Press_Release": 0.0003104144032283098,
+        "Click2call": 0.0003104144032283098,
+        "testone": 0.0001552072016141549,
+        "Live Chat": 0.0001552072016141549,
+        "Pay per Click Ads": 0.0001552072016141549,
+        "welearnblog_Home": 0.0001552072016141549
+      }
+    },
+    "Do Not Email": {
+      "missing_rate": 0.0,
+      "kind": "categorical",
+      "shares": {
+        "No": 0.9226963512677798,
+        "Yes": 0.07730364873222016
+      }
+    },
+    "TotalVisits": {
+      "missing_rate": 0.01437847866419295,
+      "kind": "numeric",
+      "edges": [
+        0.0,
+        2.0,
+        3.0,
+        4.0,
+        5.0,
+        7.0
+      ],
+      "shares": [
+        0.0,
+        0.2864313725490196,
+        0.184,
+        0.14290196078431372,
+        0.1236078431372549,
+        0.1396078431372549,
+        0.12345098039215686
+      ]
+    },
+    "Total Time Spent on Website": {
+      "missing_rate": 0.0,
+      "kind": "numeric",
+      "edges": [
+        0.0,
+        54.0,
+        144.0,
+        246.5,
+        368.0,
+        701.0,
+        1090.0,
+        1376.0
+      ],
+      "shares": [
+        0.0,
+        0.29931972789115646,
+        0.09972170686456401,
+        0.10095856524427953,
+        0.09987631416202845,
+        0.09987631416202845,
+        0.09987631416202845,
+        0.10003092145949288,
+        0.10034013605442177
+      ]
+    },
+    "Page Views Per Visit": {
+      "missing_rate": 0.01437847866419295,
+      "kind": "numeric",
+      "edges": [
+        0.0,
+        1.0,
+        2.0,
+        2.5,
+        3.0,
+        4.0,
+        5.0
+      ],
+      "shares": [
+        0.0,
+        0.2420392156862745,
+        0.1352156862745098,
+        0.2056470588235294,
+        0.03607843137254902,
+        0.14823529411764705,
+        0.10431372549019607,
+        0.12847058823529411
+      ]
+    },
+    "Last Activity": {
+      "missing_rate": 0.010667903525046383,
+      "kind": "categorical",
+      "shares": {
+        "Email Opened": 0.3784966401000156,
+        "SMS Sent": 0.2978590404750742,
+        "Olark Chat Conversation": 0.10501640881387717,
+        "Page Visited on Website": 0.07001093920925144,
+        "Converted to Lead": 0.046413502109704644,
+        "Email Bounced": 0.03484919518674793,
+        "Email Link Clicked": 0.029535864978902954,
+        "Form Submitted on Website": 0.01468979528051258,
+        "Unreachable": 0.010314111579934365,
+        "Unsubscribed": 0.00734489764025629,
+        "Had a Phone Conversation": 0.0028129395218002813,
+        "Approached upfront": 0.0012501953430223472,
+        "View in browser link Clicked": 0.000781372089388967,
+        "Email Marked Spam": 0.0001562744178777934,
+        "Visited Booth in Tradeshow": 0.0001562744178777934,
+        "Resubscribed to emails": 0.0001562744178777934,
+        "Email Received": 0.0001562744178777934
+      }
+    },
+    "Country": {
+      "missing_rate": 0.26669758812615957,
+      "kind": "categorical",
+      "shares": {
+        "India": 0.9580434324267342,
+        "United States": 0.010120177103099304,
+        "United Arab Emirates": 0.008222643896268185,
+        "Singapore": 0.003795066413662239,
+        "United Kingdom": 0.002530044275774826,
+        "Saudi Arabia": 0.0023192072527935905,
+        "Australia": 0.002108370229812355,
+        "Qatar": 0.001686696183849884,
+        "France": 0.0010541851149061775,
+        "Kuwait": 0.0006325110689437065,
+        "South Africa": 0.0006325110689437065,
+        "Nigeria": 0.0006325110689437065,
+        "unknown": 0.0006325110689437065,
+        "Hong Kong": 0.0006325110689437065,
+        "Oman": 0.0006325110689437065,
+        "Belgium": 0.000421674045962471,
+        "Germany": 0.000421674045962471,
+        "Sweden": 0.000421674045962471,
+        "Ghana": 0.000421674045962471,
+        "Bahrain": 0.000421674045962471,
+        "Netherlands": 0.000421674045962471,
+        "Canada": 0.000421674045962471,
+        "Bangladesh": 0.000421674045962471,
+        "Denmark": 0.0002108370229812355,
+        "China": 0.0002108370229812355,
+        "Indonesia": 0.0002108370229812355,
+        "Tanzania": 0.0002108370229812355,
+        "Uganda": 0.0002108370229812355,
+        "Liberia": 0.0002108370229812355,
+        "Russia": 0.0002108370229812355,
+        "Malaysia": 0.0002108370229812355,
+        "Vietnam": 0.0002108370229812355,
+        "Kenya": 0.0002108370229812355,
+        "Switzerland": 0.0002108370229812355,
+        "Philippines": 0.0002108370229812355,
+        "Sri Lanka": 0.0002108370229812355,
+        "Italy": 0.0002108370229812355
+      }
+    },
+    "Specialization": {
+      "missing_rate": 0.36595547309833026,
+      "kind": "categorical",
+      "shares": {
+        "Finance Management": 0.17215313338210192,
+        "Human Resource Management": 0.14313582053157767,
+        "Marketing Management": 0.13874664715922946,
+        "Operations Management": 0.08900268227261643,
+        "Business Administration": 0.0692514020970495,
+        "Supply Chain Management": 0.06388685686417947,
+        "IT Projects Management": 0.0592538405267008,
+        "Banking, Investment And Insurance": 0.056815410875396245,
+        "Travel and Tourism": 0.033650329188002925,
+        "Media and Advertising": 0.031943428432089735,
+        "International Business": 0.028773469885393806,
+        "Healthcare Management": 0.02682272616435016,
+        "E-COMMERCE": 0.02072665203608876,
+        "Hospitality Management": 0.01950743721043648,
+        "Retail Management": 0.016825164594001463,
+        "Rural and Agribusiness": 0.0121921482565228,
+        "E-Business": 0.010729090465740063,
+        "Services Excellence": 0.006583760058522311
+      }
+    },
+    "What is your current occupation": {
+      "missing_rate": 0.2857142857142857,
+      "kind": "categorical",
+      "shares": {
+        "Unemployed": 0.8556277056277056,
+        "Working Professional": 0.10692640692640693,
+        "Student": 0.03268398268398268,
+        "Other": 0.0021645021645021645,
+        "Businessman": 0.0012987012987012987,
+        "Housewife": 0.0012987012987012987
+      }
+    },
+    "What matters most to you in choosing a course": {
+      "missing_rate": 0.2880333951762523,
+      "kind": "categorical",
+      "shares": {
+        "Better Career Prospects": 0.9993485342019544,
+        "Flexibility & Convenience": 0.00043431053203040176,
+        "Other": 0.00021715526601520088
+      }
+    },
+    "City": {
+      "missing_rate": 0.395021645021645,
+      "kind": "categorical",
+      "shares": {
+        "Mumbai": 0.5788397648862765,
+        "Thane & Outskirts": 0.1336570406337848,
+        "Other Cities": 0.12471249680552006,
+        "Other Cities of Maharashtra": 0.08356759519550218,
+        "Other Metro Cities": 0.06567850753897266,
+        "Tier II Cities": 0.013544594939943777
+      }
+    },
+    "Asymmetrique Activity Index": {
+      "missing_rate": 0.4516079158936302,
+      "kind": "categorical",
+      "shares": {
+        "02.Medium": 0.767409078094164,
+        "01.High": 0.1590076120665351,
+        "03.Low": 0.07358330983930082
+      }
+    },
+    "Asymmetrique Profile Index": {
+      "missing_rate": 0.4516079158936302,
+      "kind": "categorical",
+      "shares": {
+        "02.Medium": 0.5576543557936284,
+        "01.High": 0.4355793628418382,
+        "03.Low": 0.0067662813645334085
+      }
+    },
+    "Asymmetrique Activity Score": {
+      "missing_rate": 0.4516079158936302,
+      "kind": "numeric",
+      "edges": [
+        13.0,
+        14.0,
+        15.0,
+        16.0
+      ],
+      "shares": [
+        0.07358330983930082,
+        0.1584437552861573,
+        0.3490273470538483,
+        0.25993797575415845,
+        0.1590076120665351
+      ]
+    },
+    "Asymmetrique Profile Score": {
+      "missing_rate": 0.4516079158936302,
+      "kind": "numeric",
+      "edges": [
+        15.0,
+        16.0,
+        17.0,
+        18.0,
+        19.0
+      ],
+      "shares": [
+        0.0921905835917677,
+        0.35410205807724837,
+        0.11812799548914575,
+        0.11164364251480124,
+        0.2125740062024246,
+        0.11136171412461235
+      ]
+    },
+    "A free copy of Mastering The Interview": {
+      "missing_rate": 0.0,
+      "kind": "categorical",
+      "shares": {
+        "No": 0.6895485466914039,
+        "Yes": 0.3104514533085962
+      }
+    }
+  }
+}

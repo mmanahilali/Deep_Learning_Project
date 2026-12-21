@@ -1,0 +1,21 @@
+error_type,Lead Number,y_true,pred_label,prob_ann,prob_cnn,prob_bilstm,Lead Origin,Lead Source,Do Not Email,TotalVisits,Total Time Spent on Website,Page Views Per Visit,Last Activity,Country,Specialization,What is your current occupation,What matters most to you in choosing a course,City,Asymmetrique Activity Index,Asymmetrique Profile Index,Asymmetrique Activity Score,Asymmetrique Profile Score,A free copy of Mastering The Interview
+FP,614090,0,1,0.9976,0.9917,0.9978,Lead Add Form,Reference,No,0.0,0,0.0,Email Opened,,Human Resource Management,Working Professional,Better Career Prospects,,,,,,No
+FP,586175,0,1,0.9975,0.9837,0.9888,Landing Page Submission,Google,No,6.0,1353,6.0,Email Opened,India,"Banking, Investment And Insurance",Working Professional,Better Career Prospects,Mumbai,02.Medium,01.High,15.0,18.0,No
+FP,582097,0,1,0.9974,0.9476,0.9821,Landing Page Submission,Direct Traffic,No,2.0,1736,2.0,Email Link Clicked,India,Marketing Management,Working Professional,Better Career Prospects,Mumbai,02.Medium,01.High,14.0,20.0,Yes
+FP,588061,0,1,0.9968,0.9534,0.9955,Lead Add Form,Reference,No,,1028,,,,Human Resource Management,Working Professional,Better Career Prospects,,02.Medium,01.High,13.0,19.0,No
+FP,585775,0,1,0.9959,0.8564,0.9774,Landing Page Submission,Google,No,4.0,2226,2.0,SMS Sent,India,Finance Management,Unemployed,Better Career Prospects,Mumbai,02.Medium,01.High,15.0,18.0,No
+FP,628379,0,1,0.9955,0.9852,0.9973,Lead Add Form,Reference,No,,1057,,,,Finance Management,Unemployed,Better Career Prospects,,,,,,No
+FP,615997,0,1,0.9943,0.9754,0.9277,Lead Add Form,Click2call,No,0.0,0,0.0,Email Opened,,Human Resource Management,Unemployed,Better Career Prospects,Mumbai,02.Medium,01.High,14.0,19.0,No
+FP,609161,0,1,0.9933,0.988,0.9795,Lead Add Form,Reference,No,0.0,0,0.0,SMS Sent,,International Business,Unemployed,Better Career Prospects,,,,,,No
+FP,640219,0,1,0.9932,0.8468,0.9742,API,Google,No,3.0,1628,1.0,Email Opened,India,Operations Management,Unemployed,Better Career Prospects,Other Cities of Maharashtra,02.Medium,01.High,14.0,17.0,No
+FP,607481,0,1,0.9916,0.99,0.978,Lead Add Form,Reference,No,0.0,0,0.0,SMS Sent,,,Unemployed,Better Career Prospects,Mumbai,,,,,No
+FN,598175,1,0,0.0019,0.6216,0.0257,Landing Page Submission,Organic Search,Yes,4.0,56,4.0,Email Bounced,India,Finance Management,Working Professional,Better Career Prospects,Mumbai,,,,,Yes
+FN,606594,1,0,0.0033,0.1763,0.0351,Landing Page Submission,Direct Traffic,No,1.0,496,1.0,Converted to Lead,India,IT Projects Management,Student,Better Career Prospects,Mumbai,,,,,Yes
+FN,639079,1,0,0.0074,0.0264,0.0017,API,Olark Chat,Yes,0.0,0,0.0,Email Bounced,,,,,,02.Medium,02.Medium,14.0,15.0,No
+FN,584573,1,0,0.0116,0.0372,0.0437,Landing Page Submission,Organic Search,No,3.0,125,3.0,Email Opened,India,Finance Management,,,Mumbai,02.Medium,01.High,13.0,18.0,Yes
+FN,627146,1,0,0.0147,0.2985,0.1792,Landing Page Submission,Google,No,3.0,473,1.5,Email Opened,India,Rural and Agribusiness,Student,Better Career Prospects,Mumbai,,,,,Yes
+FN,608096,1,0,0.0162,0.1994,0.1585,Landing Page Submission,Organic Search,Yes,12.0,218,12.0,Unsubscribed,India,Travel and Tourism,Unemployed,Better Career Prospects,Mumbai,,,,,Yes
+FN,652305,1,0,0.0191,0.0952,0.007,API,Olark Chat,No,0.0,0,0.0,Olark Chat Conversation,,,,,,02.Medium,02.Medium,15.0,15.0,No
+FN,616924,1,0,0.0195,0.1204,0.023,API,Olark Chat,Yes,0.0,0,0.0,Unsubscribed,,,,,,,,,,No
+FN,581159,1,0,0.0206,0.0938,0.0106,API,Olark Chat,No,0.0,0,0.0,Olark Chat Conversation,,,,,,01.High,02.Medium,16.0,15.0,No
+FN,641196,1,0,0.0206,0.0938,0.0106,API,Olark Chat,No,0.0,0,0.0,Olark Chat Conversation,,,,,,01.High,02.Medium,16.0,15.0,No
