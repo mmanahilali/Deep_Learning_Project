@@ -1,0 +1,13 @@
+# Pinned for Python 3.9-3.12. numpy/pandas/scikit-learn/matplotlib match the
+# versions already present on the dev machine; tensorflow pin is NOT yet
+# install-tested here (TODO: verify with `pip install -r requirements.txt`).
+tensorflow==2.18.0   # bundles Keras 3.x (tf.keras.Sequential API)
+numpy==2.0.2
+pandas==2.3.1
+scikit-learn==1.6.1
+scipy==1.13.1        # temperature-scaling fit in src/evaluate.py (already installed with scikit-learn)
+matplotlib==3.9.4
+notebook==7.3.3
+ipykernel==6.29.5
+streamlit==1.41.1
+pytest==8.3.4

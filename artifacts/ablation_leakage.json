@@ -1,0 +1,587 @@
+{
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "leakage_cols": [
+    "Tags",
+    "Lead Quality",
+    "Lead Profile",
+    "Last Notable Activity"
+  ],
+  "split": "fixed by data.SEED (42); only training seed varies",
+  "variants": {
+    "without_leakage": {
+      "leakage_cols_in_features": [],
+      "dropped_features": [
+        "Digital Advertisement",
+        "Do Not Call",
+        "Get updates on DM Content",
+        "How did you hear about X Education",
+        "I agree to pay the amount through cheque",
+        "Last Notable Activity",
+        "Lead Number",
+        "Lead Profile",
+        "Lead Quality",
+        "Magazine",
+        "Newspaper",
+        "Newspaper Article",
+        "Prospect ID",
+        "Receive More Updates About Our Courses",
+        "Search",
+        "Tags",
+        "Through Recommendations",
+        "Update me on Supply Chain Content",
+        "X Education Forums"
+      ],
+      "models": {
+        "ann": {
+          "runs": [
+            {
+              "val_auc": 0.9025,
+              "test_auc": 0.8988,
+              "precision": 0.7372,
+              "recall": 0.8352,
+              "f1": 0.7831,
+              "epochs": 25,
+              "seconds": 2.9,
+              "params": 10881
+            },
+            {
+              "val_auc": 0.9037,
+              "test_auc": 0.901,
+              "precision": 0.7692,
+              "recall": 0.7865,
+              "f1": 0.7778,
+              "epochs": 22,
+              "seconds": 2.6,
+              "params": 10881
+            },
+            {
+              "val_auc": 0.9044,
+              "test_auc": 0.8989,
+              "precision": 0.7322,
+              "recall": 0.8296,
+              "f1": 0.7779,
+              "epochs": 32,
+              "seconds": 3.4,
+              "params": 10881
+            }
+          ],
+          "summary": {
+            "val_auc": {
+              "mean": 0.9035,
+              "std": 0.001
+            },
+            "test_auc": {
+              "mean": 0.8996,
+              "std": 0.0012
+            },
+            "precision": {
+              "mean": 0.7462,
+              "std": 0.0201
+            },
+            "recall": {
+              "mean": 0.8171,
+              "std": 0.0266
+            },
+            "f1": {
+              "mean": 0.7796,
+              "std": 0.003
+            },
+            "n_seeds": 3
+          }
+        },
+        "cnn": {
+          "runs": [
+            {
+              "val_auc": 0.8732,
+              "test_auc": 0.8788,
+              "precision": 0.6845,
+              "recall": 0.8614,
+              "f1": 0.7629,
+              "epochs": 8,
+              "seconds": 3.0,
+              "params": 65825
+            },
+            {
+              "val_auc": 0.8685,
+              "test_auc": 0.8772,
+              "precision": 0.6634,
+              "recall": 0.882,
+              "f1": 0.7572,
+              "epochs": 9,
+              "seconds": 3.4,
+              "params": 65825
+            },
+            {
+              "val_auc": 0.8742,
+              "test_auc": 0.8841,
+              "precision": 0.6898,
+              "recall": 0.8745,
+              "f1": 0.7713,
+              "epochs": 9,
+              "seconds": 3.2,
+              "params": 65825
+            }
+          ],
+          "summary": {
+            "val_auc": {
+              "mean": 0.872,
+              "std": 0.003
+            },
+            "test_auc": {
+              "mean": 0.88,
+              "std": 0.0036
+            },
+            "precision": {
+              "mean": 0.6792,
+              "std": 0.014
+            },
+            "recall": {
+              "mean": 0.8726,
+              "std": 0.0104
+            },
+            "f1": {
+              "mean": 0.7638,
+              "std": 0.0071
+            },
+            "n_seeds": 3
+          }
+        },
+        "bilstm": {
+          "runs": [
+            {
+              "val_auc": 0.8704,
+              "test_auc": 0.8754,
+              "precision": 0.7417,
+              "recall": 0.7903,
+              "f1": 0.7652,
+              "epochs": 9,
+              "seconds": 27.8,
+              "params": 76257
+            },
+            {
+              "val_auc": 0.873,
+              "test_auc": 0.8726,
+              "precision": 0.7039,
+              "recall": 0.8146,
+              "f1": 0.7552,
+              "epochs": 9,
+              "seconds": 28.1,
+              "params": 76257
+            },
+            {
+              "val_auc": 0.8749,
+              "test_auc": 0.871,
+              "precision": 0.721,
+              "recall": 0.779,
+              "f1": 0.7489,
+              "epochs": 10,
+              "seconds": 30.9,
+              "params": 76257
+            }
+          ],
+          "summary": {
+            "val_auc": {
+              "mean": 0.8728,
+              "std": 0.0023
+            },
+            "test_auc": {
+              "mean": 0.873,
+              "std": 0.0022
+            },
+            "precision": {
+              "mean": 0.7222,
+              "std": 0.0189
+            },
+            "recall": {
+              "mean": 0.7946,
+              "std": 0.0182
+            },
+            "f1": {
+              "mean": 0.7564,
+              "std": 0.0082
+            },
+            "n_seeds": 3
+          }
+        }
+      }
+    },
+    "with_leakage": {
+      "leakage_cols_in_features": [
+        "Last Notable Activity",
+        "Lead Quality",
+        "Tags"
+      ],
+      "dropped_features": [
+        "Digital Advertisement",
+        "Do Not Call",
+        "Get updates on DM Content",
+        "How did you hear about X Education",
+        "I agree to pay the amount through cheque",
+        "Lead Number",
+        "Lead Profile",
+        "Magazine",
+        "Newspaper",
+        "Newspaper Article",
+        "Prospect ID",
+        "Receive More Updates About Our Courses",
+        "Search",
+        "Through Recommendations",
+        "Update me on Supply Chain Content",
+        "X Education Forums"
+      ],
+      "models": {
+        "ann": {
+          "runs": [
+            {
+              "val_auc": 0.9768,
+              "test_auc": 0.979,
+              "precision": 0.9237,
+              "recall": 0.9064,
+              "f1": 0.9149,
+              "epochs": 16,
+              "seconds": 2.1,
+              "params": 13953
+            },
+            {
+              "val_auc": 0.9766,
+              "test_auc": 0.9788,
+              "precision": 0.9228,
+              "recall": 0.8951,
+              "f1": 0.9087,
+              "epochs": 13,
+              "seconds": 1.8,
+              "params": 13953
+            },
+            {
+              "val_auc": 0.9766,
+              "test_auc": 0.9797,
+              "precision": 0.9393,
+              "recall": 0.8989,
+              "f1": 0.9187,
+              "epochs": 18,
+              "seconds": 2.3,
+              "params": 13953
+            }
+          ],
+          "summary": {
+            "val_auc": {
+              "mean": 0.9767,
+              "std": 0.0001
+            },
+            "test_auc": {
+              "mean": 0.9792,
+              "std": 0.0005
+            },
+            "precision": {
+              "mean": 0.9286,
+              "std": 0.0093
+            },
+            "recall": {
+              "mean": 0.9001,
+              "std": 0.0058
+            },
+            "f1": {
+              "mean": 0.9141,
+              "std": 0.005
+            },
+            "n_seeds": 3
+          }
+        },
+        "cnn": {
+          "runs": [
+            {
+              "val_auc": 0.9759,
+              "test_auc": 0.9759,
+              "precision": 0.9004,
+              "recall": 0.9307,
+              "f1": 0.9153,
+              "epochs": 10,
+              "seconds": 3.6,
+              "params": 68161
+            },
+            {
+              "val_auc": 0.9751,
+              "test_auc": 0.9764,
+              "precision": 0.8993,
+              "recall": 0.9363,
+              "f1": 0.9174,
+              "epochs": 10,
+              "seconds": 3.8,
+              "params": 68161
+            },
+            {
+              "val_auc": 0.9734,
+              "test_auc": 0.9798,
+              "precision": 0.9069,
+              "recall": 0.9307,
+              "f1": 0.9187,
+              "epochs": 10,
+              "seconds": 3.6,
+              "params": 68161
+            }
+          ],
+          "summary": {
+            "val_auc": {
+              "mean": 0.9748,
+              "std": 0.0013
+            },
+            "test_auc": {
+              "mean": 0.9774,
+              "std": 0.0021
+            },
+            "precision": {
+              "mean": 0.9022,
+              "std": 0.0041
+            },
+            "recall": {
+              "mean": 0.9326,
+              "std": 0.0032
+            },
+            "f1": {
+              "mean": 0.9171,
+              "std": 0.0017
+            },
+            "n_seeds": 3
+          }
+        },
+        "bilstm": {
+          "runs": [
+            {
+              "val_auc": 0.9703,
+              "test_auc": 0.9726,
+              "precision": 0.9302,
+              "recall": 0.8989,
+              "f1": 0.9143,
+              "epochs": 12,
+              "seconds": 37.1,
+              "params": 78593
+            },
+            {
+              "val_auc": 0.9677,
+              "test_auc": 0.9719,
+              "precision": 0.917,
+              "recall": 0.9101,
+              "f1": 0.9135,
+              "epochs": 10,
+              "seconds": 31.0,
+              "params": 78593
+            },
+            {
+              "val_auc": 0.9674,
+              "test_auc": 0.9759,
+              "precision": 0.913,
+              "recall": 0.9232,
+              "f1": 0.9181,
+              "epochs": 13,
+              "seconds": 41.8,
+              "params": 78593
+            }
+          ],
+          "summary": {
+            "val_auc": {
+              "mean": 0.9685,
+              "std": 0.0016
+            },
+            "test_auc": {
+              "mean": 0.9735,
+              "std": 0.0021
+            },
+            "precision": {
+              "mean": 0.9201,
+              "std": 0.009
+            },
+            "recall": {
+              "mean": 0.9107,
+              "std": 0.0122
+            },
+            "f1": {
+              "mean": 0.9153,
+              "std": 0.0025
+            },
+            "n_seeds": 3
+          }
+        }
+      }
+    }
+  },
+  "ann_single_column": {
+    "Tags": {
+      "runs": [
+        {
+          "val_auc": 0.9748,
+          "test_auc": 0.9784,
+          "precision": 0.922,
+          "recall": 0.8633,
+          "f1": 0.8917,
+          "epochs": 15,
+          "seconds": 2.0,
+          "params": 12609
+        },
+        {
+          "val_auc": 0.9751,
+          "test_auc": 0.9789,
+          "precision": 0.914,
+          "recall": 0.9157,
+          "f1": 0.9149,
+          "epochs": 14,
+          "seconds": 1.9,
+          "params": 12609
+        },
+        {
+          "val_auc": 0.9756,
+          "test_auc": 0.9783,
+          "precision": 0.9139,
+          "recall": 0.9139,
+          "f1": 0.9139,
+          "epochs": 14,
+          "seconds": 2.0,
+          "params": 12609
+        }
+      ],
+      "summary": {
+        "val_auc": {
+          "mean": 0.9752,
+          "std": 0.0004
+        },
+        "test_auc": {
+          "mean": 0.9785,
+          "std": 0.0003
+        },
+        "precision": {
+          "mean": 0.9166,
+          "std": 0.0046
+        },
+        "recall": {
+          "mean": 0.8976,
+          "std": 0.0297
+        },
+        "f1": {
+          "mean": 0.9068,
+          "std": 0.0131
+        },
+        "n_seeds": 3
+      }
+    },
+    "Lead Quality": {
+      "runs": [
+        {
+          "val_auc": 0.9302,
+          "test_auc": 0.9272,
+          "precision": 0.7702,
+          "recall": 0.8727,
+          "f1": 0.8183,
+          "epochs": 23,
+          "seconds": 2.8,
+          "params": 11265
+        },
+        {
+          "val_auc": 0.932,
+          "test_auc": 0.9245,
+          "precision": 0.7846,
+          "recall": 0.839,
+          "f1": 0.8109,
+          "epochs": 23,
+          "seconds": 2.7,
+          "params": 11265
+        },
+        {
+          "val_auc": 0.9303,
+          "test_auc": 0.9251,
+          "precision": 0.7724,
+          "recall": 0.8708,
+          "f1": 0.8187,
+          "epochs": 16,
+          "seconds": 2.3,
+          "params": 11265
+        }
+      ],
+      "summary": {
+        "val_auc": {
+          "mean": 0.9308,
+          "std": 0.001
+        },
+        "test_auc": {
+          "mean": 0.9256,
+          "std": 0.0014
+        },
+        "precision": {
+          "mean": 0.7757,
+          "std": 0.0078
+        },
+        "recall": {
+          "mean": 0.8608,
+          "std": 0.0189
+        },
+        "f1": {
+          "mean": 0.816,
+          "std": 0.0044
+        },
+        "n_seeds": 3
+      }
+    },
+    "Lead Profile": {
+      "note": "dropped automatically (sparse / near-constant)"
+    },
+    "Last Notable Activity": {
+      "runs": [
+        {
+          "val_auc": 0.9048,
+          "test_auc": 0.9012,
+          "precision": 0.7298,
+          "recall": 0.8446,
+          "f1": 0.783,
+          "epochs": 25,
+          "seconds": 3.1,
+          "params": 11841
+        },
+        {
+          "val_auc": 0.9067,
+          "test_auc": 0.9026,
+          "precision": 0.7551,
+          "recall": 0.8258,
+          "f1": 0.7889,
+          "epochs": 19,
+          "seconds": 2.4,
+          "params": 11841
+        },
+        {
+          "val_auc": 0.9085,
+          "test_auc": 0.9013,
+          "precision": 0.7719,
+          "recall": 0.7921,
+          "f1": 0.7819,
+          "epochs": 27,
+          "seconds": 3.1,
+          "params": 11841
+        }
+      ],
+      "summary": {
+        "val_auc": {
+          "mean": 0.9067,
+          "std": 0.0019
+        },
+        "test_auc": {
+          "mean": 0.9017,
+          "std": 0.0008
+        },
+        "precision": {
+          "mean": 0.7523,
+          "std": 0.0212
+        },
+        "recall": {
+          "mean": 0.8208,
+          "std": 0.0266
+        },
+        "f1": {
+          "mean": 0.7846,
+          "std": 0.0038
+        },
+        "n_seeds": 3
+      }
+    }
+  }
+}

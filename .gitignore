@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+
+# OS / IDE
+.DS_Store
+.idea/
+.vscode/
+
+# Data: raw CSVs stay local (Kaggle download); small sample is committed
+data/raw/*
+!data/raw/.gitkeep
+!data/raw/README.md
+
+# Artifacts: commit only small outputs; models must be <= 50 MB (see CLAUDE.md)
+artifacts/*.h5
+artifacts/checkpoints/
+artifacts/tmp/
