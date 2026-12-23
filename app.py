@@ -65,8 +65,8 @@ CSS = """
 <style>
 :root{--bg:#F8FAFC;--card:#FFFFFF;--line:#E2E8F0;--txt:#0F172A;--mut:#64748B;--accent:#2563EB;}
 .stApp{background:var(--bg);}
-#MainMenu,footer,[data-testid="stToolbar"],[data-testid="stDecoration"]{display:none!important;visibility:hidden;}
-.block-container{padding-top:1.5rem;padding-bottom:3rem;max-width:1300px;}
+#MainMenu,footer,[data-testid="stToolbar"],[data-testid="stDecoration"],[data-testid="stHeader"]{display:none!important;visibility:hidden;}
+.block-container{padding-top:2rem;padding-bottom:3rem;max-width:1300px;}
 .lp-title{font-size:1.7rem;font-weight:800;color:var(--txt);line-height:1.2;} .lp-title span{color:var(--accent);}
 .lp-sub{color:var(--mut);font-size:.95rem;margin-top:2px;}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px 22px;margin-bottom:12px;}
@@ -77,9 +77,9 @@ CSS = """
 .gauge .fill{height:100%;border-radius:7px;} .gauge .tick{position:absolute;top:-5px;width:2px;height:22px;background:var(--txt);}
 .gauge .tl{position:absolute;top:19px;transform:translateX(-50%);font-size:.68rem;color:var(--txt);white-space:nowrap;}
 .badge{display:inline-block;font-weight:700;font-size:.92rem;padding:8px 14px;border-radius:8px;border:1px solid;}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;height:100%;}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;height:100%;min-height:172px;}
 .kpi .v{font-size:1.8rem;font-weight:800;color:var(--accent);} .kpi .s{font-size:.78rem;color:var(--mut);}
-.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;height:100%;}
+.step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;height:100%;min-height:150px;margin-bottom:16px;}
 .step b{color:var(--accent);}
 .serial{font-family:ui-monospace,Menlo,monospace;font-size:.8rem;line-height:1.65;background:#F1F5F9;border:1px solid var(--line);border-radius:8px;padding:12px 14px;word-break:break-word;}
 .stTabs [data-baseweb="tab-list"]{gap:4px;}
@@ -145,7 +145,9 @@ def chart_fig(ncols: int = 1, width: float = 6.0, height: float = 3.4):
     for ax in axes[0]:
         ax.set_facecolor("#FFFFFF")
         ax.tick_params(colors="#475569", labelsize=8)
-        ax.xaxis.label.set_color("#475569"), ax.yaxis.label.set_color("#475569"), ax.title.set_color("#0F172A")
+        ax.xaxis.label.set_color("#475569")
+        ax.yaxis.label.set_color("#475569")
+        ax.title.set_color("#0F172A")
         for sp in ax.spines.values():
             sp.set_color(LINE)
         ax.grid(color="#EEF2F7", lw=0.8)
@@ -238,11 +240,17 @@ if "init" not in st.session_state:  # start the form from the borderline sample 
     apply_preset("borderline", choice, use_best_file, spec)
 
 ev = results.get("evaluation")  # None until `python -m src.evaluate` has run
-tab_over, tab_score, tab_cmp, tab_biz, tab_adv = st.tabs(
-    ["🏠 Overview", "🎯 Score a Lead", "📊 Compare Models", "🧰 Batch & ROI", "🔬 Advanced"])
+# st.tabs() is stateless: any widget interaction reruns the script and the browser can snap back to the
+# first tab. A keyed radio keeps the selected page in session_state, so reruns stay on the current page.
+PAGES = ["🏠 Overview", "🎯 Score a Lead", "📊 Compare Models", "🧰 Batch & ROI", "💬 Lead Agent", "🔬 Advanced"]
+# Streamlit drops the state of widgets that were not rendered in a run; re-assigning keeps form values
+# and settings alive while the user is on another page.
+for _k in [k for k in st.session_state if k.startswith(("in_", "wi_", "roi_")) or k == "asym_on"]:
+    st.session_state[_k] = st.session_state[_k]
+page = st.radio("Page", PAGES, horizontal=True, key="page", label_visibility="collapsed")
 
 # --------------------------------------------------------------------------- tab 1: overview
-with tab_over:
+if page == PAGES[0]:
     sizes = results.get("split_sizes", {})
     total = sum(sizes.values())
     st.markdown("### What does this project do?")
@@ -285,7 +293,7 @@ with tab_over:
             "- **ROC-AUC** - how well the model ranks converters above non-converters, independent of any threshold.")
 
 # --------------------------------------------------------------------------- tab 2: score a lead
-with tab_score:
+if page == PAGES[1]:
     left, right = st.columns([1.1, 1.0], gap="large")
     with left:
         st.markdown("#### 1 · Describe a lead")
@@ -382,7 +390,7 @@ with tab_score:
                          use_container_width=True, height=330, hide_index=True)
 
 # --------------------------------------------------------------------------- tab 3: compare models
-with tab_cmp:
+if page == PAGES[2]:
     st.markdown("#### Three neural networks, one dataset")
     st.markdown(
         "- **Dense ANN** reads each lead as a row of numbers (numeric fields scaled, categories one-hot encoded).\n"
@@ -433,7 +441,7 @@ with tab_cmp:
 
 # --------------------------------------------------------------------------- tab 4: batch & ROI
 roi = None  # filled below when predictions exist, reused by the Advanced tab
-with tab_biz:
+if page == PAGES[3]:
     st.markdown("#### 1 · Score many leads at once")
     up = st.file_uploader("Upload a leads CSV (raw Kaggle column names; extra columns are ignored)", type="csv")
     c1, c2 = st.columns([1, 3])
@@ -531,7 +539,80 @@ with tab_biz:
         st.pyplot(fig, clear_figure=True)
 
 # --------------------------------------------------------------------------- tab 5: advanced
-with tab_adv:
+# --------------------------------------------------------------------------- tab: lead agent
+if page == PAGES[4]:
+    from src import agent as lead_agent  # noqa: E402
+
+    cfg, chat_col, inbox_col = st.columns([1, 1.3, 1.3])
+    with cfg:
+        st.markdown("##### Your business")
+        offer = st.text_area("What do you sell?", lead_agent.BusinessProfile.offer, height=90)
+        tone = st.text_input("Tone", lead_agent.BusinessProfile.tone)
+        provider_name = st.selectbox("LLM provider", ["mock", "gemini", "groq"],
+                                     help="mock works offline with no key. gemini/groq need a free API key.")
+        api_key = ""
+        if provider_name != "mock":
+            env_name = f"{provider_name.upper()}_API_KEY"
+            try:  # key from .streamlit/secrets.toml (git-ignored); the env variable is read by the provider itself
+                api_key = str(st.secrets.get(env_name, ""))
+            except Exception:  # no secrets file present
+                api_key = ""
+            if api_key:
+                st.caption(f"Using {env_name} from .streamlit/secrets.toml")
+            else:
+                api_key = st.text_input(env_name, type="password",
+                                        help="Or set it in .streamlit/secrets.toml / as an environment variable.")
+        profile = lead_agent.BusinessProfile(offer=offer, tone=tone)
+
+    inbox = lead_agent.LeadInbox()
+    provider = lead_agent.get_provider(provider_name, **({"api_key": api_key} if api_key else {}))
+    ai_agent = lead_agent.LeadAgent(provider, profile, scorer.category_options())
+
+    with chat_col:
+        st.markdown("##### Simulate an inquiry")
+        ids = list(inbox.leads)
+        labels = {i: f"{inbox.leads[i]['name']} ({inbox.leads[i]['bucket'] or 'new'})" for i in ids}
+        pick = st.selectbox("Conversation", ["+ New lead"] + ids, format_func=lambda i: labels.get(i, i))
+        if pick == "+ New lead":
+            if st.button("Start new conversation"):
+                st.session_state["agent_lead"] = inbox.new_lead()
+                st.rerun()
+            current = st.session_state.get("agent_lead")
+        else:
+            current = pick
+        if current in inbox.leads:
+            lead = inbox.leads[current]
+            for m in lead["messages"]:
+                st.chat_message(m["role"]).write(m["content"])
+            if lead["human_replied"]:
+                st.warning("You took over this lead. The agent is paused.")
+            msg = st.chat_input("Type as the lead...")
+            if msg:
+                try:
+                    lead_agent.handle_message(inbox, current, msg, ai_agent, scorer)
+                except Exception as err:  # bad key, quota, network: show it, keep the app alive
+                    st.error(f"Agent error: {err}")
+                else:
+                    st.rerun()
+
+    with inbox_col:
+        st.markdown("##### Inbox: talk to the hot ones")
+        for bucket, colour in (("Hot", RED), ("Warm", AMBER), ("Cold", ACCENT)):
+            rows = inbox.by_bucket()[bucket]
+            st.markdown(f"**{bucket}** ({len(rows)})")
+            for r in rows:
+                with st.expander(f"{r['name']} · {r['score']['probability']:.0%}"
+                                 + (" · you replied" if r["human_replied"] else "")):
+                    st.caption(f"Input completeness {r['score']['completeness']:.0f}% - chat reveals few fields, "
+                               "so the score is indicative only.")
+                    st.write({**r["fields"], **{f"signal: {k}": v for k, v in r["signals"].items()}})
+                    if not r["human_replied"] and st.button("I replied myself (agent steps back)", key=f"hr_{r['id']}"):
+                        inbox.mark_human_replied(r["id"])
+                        st.rerun()
+        if inbox.by_bucket()["Unscored"]:
+            st.caption(f"{len(inbox.by_bucket()['Unscored'])} conversation(s) waiting for a first message.")
+
+if page == PAGES[5]:
     st.info("Technical checks for the curious (and the examiner). You do not need this tab to use the app.")
     ev_all = results.get("evaluation") or {}
 

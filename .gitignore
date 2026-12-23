@@ -20,3 +20,7 @@ data/raw/*
 artifacts/*.h5
 artifacts/checkpoints/
 artifacts/tmp/
+
+# Lead agent inbox (contains lead messages) and local secrets
+data/lead_inbox.json
+.streamlit/secrets.toml
