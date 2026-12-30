@@ -440,7 +440,6 @@ if page == PAGES[2]:
         st.info("artifacts/learning_curves.png not found - run `python -m src.evaluate`.")
 
 # --------------------------------------------------------------------------- tab 4: batch & ROI
-roi = None  # filled below when predictions exist, reused by the Advanced tab
 if page == PAGES[3]:
     st.markdown("#### 1 · Score many leads at once")
     up = st.file_uploader("Upload a leads CSV (raw Kaggle column names; extra columns are ignored)", type="csv")
@@ -513,7 +512,7 @@ if page == PAGES[3]:
         row = evaluate.threshold_sweep(y, pr, [thr], **kw).iloc[0]
         sweep = evaluate.threshold_sweep(y, pr, np.round(np.arange(0.05, 0.9501, 0.01), 2), **kw)
         best = evaluate.best_net_value_threshold(sweep)
-        roi = {"sweep": sweep, "thr": thr}
+        st.session_state["roi"] = {"sweep": sweep, "thr": thr, "model": choice}  # reused by the Advanced tab
         st.caption(f"{len(part):,} {'validation' if split == 'val' else 'test'} leads, {int(y.sum()):,} converted · "
                    "the cap keeps the top-scored leads.")
         cols = st.columns(5)
@@ -615,6 +614,14 @@ if page == PAGES[4]:
 if page == PAGES[5]:
     st.info("Technical checks for the curious (and the examiner). You do not need this tab to use the app.")
     ev_all = results.get("evaluation") or {}
+    # Only the selected page runs, so nothing computed on the other pages exists here: rebuild it.
+    lead = collect_lead(spec)
+    t0 = time.perf_counter()
+    scorer.score_one(lead)
+    latency_ms = (time.perf_counter() - t0) * 1000
+    roi = st.session_state.get("roi")
+    if roi and roi["model"] != choice:  # curves from another model would mislead
+        roi = None
 
     with st.expander("Active model facts and the text the CNN / Bi-LSTM read"):
         a, bb, cc = st.columns(3)
@@ -702,7 +709,7 @@ if page == PAGES[5]:
 
     with st.expander("Threshold curves and the full threshold table"):
         if roi is None:
-            st.warning(NA_MSG)
+            st.info("Open the Batch & ROI tab first (with the current model) to build the curves.")
         else:
             sweep, thr = roi["sweep"], roi["thr"]
             st.caption("Raising the threshold flags fewer leads: precision usually rises and recall falls. Dashed line = the threshold chosen on the Batch & ROI tab.")

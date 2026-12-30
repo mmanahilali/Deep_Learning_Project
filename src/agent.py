@@ -225,6 +225,8 @@ def clean_fields(raw: Mapping | None, options: Mapping[str, list[str]]) -> dict:
     for col, value in (raw or {}).items():
         if col not in COLLECTABLE_FIELDS or col not in options or not isinstance(value, str):
             continue
+        if value.strip().lower() == "unknown":  # LLM's "not said"; scoring it as a category skews the result
+            continue
         match = next((o for o in options[col] if o.lower() == value.strip().lower()), None)
         if match:
             out[col] = match
